@@ -1,0 +1,79 @@
+/* Identité de l'app Olé Mains : magenta, sur la charte commune (famille-core/theme.css). */
+:root { --fc-primary: #ad1457; --fc-primary-text: #ffffff; --c-ok: #1f8a5b; --c-pass: #d9731a; }
+@media (prefers-color-scheme: dark) {
+  :root:not([data-theme='light']) { --fc-primary: #ff7eb6; --fc-primary-text: #3b0820; --c-ok: #4fd09a; --c-pass: #f0954a; }
+}
+:root[data-theme='dark'] { --fc-primary: #ff7eb6; --fc-primary-text: #3b0820; --c-ok: #4fd09a; --c-pass: #f0954a; }
+
+#app { max-width: 640px; margin: 0 auto; padding: 1rem 1rem 3rem; }
+h1 { font-size: 1.5rem; margin: 0; line-height: 1.2; }
+h2 { font-size: 1.1rem; margin: 0; }
+.stack { display: flex; flex-direction: column; gap: 0.8rem; }
+.row { display: flex; align-items: center; gap: 0.6rem; }
+.spread { justify-content: space-between; }
+.grow { flex: 1; min-width: 0; }
+.center { text-align: center; }
+.icon-btn { min-width: 52px; min-height: 52px; padding: 0; font-size: 1.3rem; }
+.link-btn { background: none; border: none; padding: 0.5rem; font: inherit; color: var(--fc-primary); cursor: pointer; text-decoration: underline; }
+.checks label { display: flex; align-items: center; gap: 0.7rem; min-height: 48px; }
+.checks input { width: 22px; height: 22px; accent-color: var(--fc-primary); }
+.segmented { display: flex; gap: 0.4rem; }
+.segmented button { flex: 1; min-height: 46px; }
+.segmented button.on { color: var(--fc-primary-text); background: var(--fc-primary); border-color: var(--fc-primary); }
+
+.banner { position: sticky; top: 0; z-index: 20; margin: 0 -1rem 0.8rem; padding: 0.6rem 1rem; font-size: 0.95rem; display: flex; align-items: center; justify-content: space-between; gap: 0.6rem; }
+.banner-offline { background: #f4c542; color: #3b2f00; }
+.banner-update { background: var(--fc-primary); color: var(--fc-primary-text); }
+.banner button { font: inherit; font-weight: 700; color: inherit; background: transparent; border: 1.5px solid currentColor; border-radius: 10px; padding: 0.3rem 0.8rem; cursor: pointer; }
+
+/* Écran d'accueil : un grand bouton par thème */
+.tiles { display: grid; grid-template-columns: repeat(2, 1fr); gap: 0.9rem; }
+.tile { display: flex; flex-direction: column; justify-content: space-between; gap: 0.8rem; min-height: 170px; padding: 1rem; color: #fff; text-decoration: none; border-radius: 20px; background: var(--tile-color); box-shadow: var(--fc-shadow); transition: transform 0.12s ease; }
+.tile:active { transform: scale(0.97); }
+.tile .e { font-size: 2.8rem; line-height: 1; }
+.tile .n { font-weight: 800; font-size: 1.2rem; }
+.tile .d { font-size: 0.85rem; opacity: 0.92; }
+
+/* Plein écran de jeu */
+.stage { position: fixed; inset: 0; z-index: 50; display: flex; flex-direction: column; background: var(--theme); color: #fff; padding: env(safe-area-inset-top, 0px) env(safe-area-inset-right, 0px) env(safe-area-inset-bottom, 0px) env(safe-area-inset-left, 0px); overflow: hidden; user-select: none; -webkit-user-select: none; }
+.hud { display: flex; align-items: center; justify-content: space-between; gap: 1rem; padding: 0.6rem 1.2rem; font-weight: 800; }
+.hud .score { font-size: clamp(1.4rem, 6vmin, 3rem); }
+.hud .time { font-size: clamp(1.8rem, 8vmin, 4rem); font-variant-numeric: tabular-nums; }
+.hud .time.low { color: #ffd54f; animation: pulse 1s ease-in-out infinite; }
+.hud button { min-width: 52px; min-height: 52px; font-size: 1.4rem; color: #fff; background: rgba(255, 255, 255, 0.2); border: none; border-radius: 14px; cursor: pointer; }
+.card { flex: 1; display: flex; align-items: center; justify-content: center; text-align: center; padding: 1rem 2rem; font-weight: 800; line-height: 1.1; font-size: clamp(2.4rem, 12vmin, 8rem); text-wrap: balance; overflow-wrap: anywhere; }
+.card.long { font-size: clamp(2rem, 9vmin, 6rem); }
+.big-count { flex: 1; display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 1rem; text-align: center; padding: 1rem 2rem; }
+.big-count .n { font-size: clamp(5rem, 30vmin, 14rem); font-weight: 800; line-height: 1; }
+.big-count p { margin: 0; font-size: clamp(1.1rem, 4vmin, 2rem); font-weight: 600; }
+.notice { margin: 0 1.2rem; padding: 0.5rem 0.8rem; border-radius: 12px; background: rgba(0, 0, 0, 0.3); font-size: 0.95rem; text-align: center; }
+.manual { display: flex; gap: 0.8rem; padding: 0.8rem 1.2rem 1rem; }
+.manual button { flex: 1; min-height: 64px; font: inherit; font-size: 1.2rem; font-weight: 800; color: #fff; border: none; border-radius: 16px; cursor: pointer; }
+.manual .ok { background: var(--c-ok); } .manual .pass { background: var(--c-pass); }
+.flash { position: absolute; inset: 0; display: flex; align-items: center; justify-content: center; font-size: clamp(2.5rem, 14vmin, 8rem); font-weight: 800; pointer-events: none; animation: flash 0.6s ease-out forwards; }
+.flash.correct { background: color-mix(in srgb, var(--c-ok) 88%, transparent); }
+.flash.pass { background: color-mix(in srgb, var(--c-pass) 88%, transparent); }
+.overlay { position: absolute; inset: 0; z-index: 5; display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 1rem; background: rgba(0, 0, 0, 0.78); padding: 1.5rem; text-align: center; }
+.overlay .fc-btn { min-width: 240px; }
+.bump { animation: bump 0.35s ease-out; }
+@keyframes flash { 0% { opacity: 1; } 100% { opacity: 0; } }
+@keyframes bump { 0% { transform: scale(1); } 40% { transform: scale(1.35); } 100% { transform: scale(1); } }
+@keyframes pulse { 50% { opacity: 0.45; } }
+
+/* Résultats */
+.final { text-align: center; padding: 1.4rem 1rem; border-radius: 22px; color: #fff; background: var(--theme); }
+.final .score { font-size: 5rem; font-weight: 800; line-height: 1; }
+.stats { display: flex; gap: 0.8rem; }
+.stats > div { flex: 1; text-align: center; }
+.stats strong { display: block; font-size: 1.8rem; }
+.recap { list-style: none; margin: 0; padding: 0; }
+.recap li { display: flex; gap: 0.6rem; padding: 0.4rem 0; border-bottom: 1px solid var(--fc-border); }
+.recap li:last-child { border-bottom: none; }
+.ok { color: var(--c-ok); font-weight: 700; } .pass { color: var(--c-pass); font-weight: 700; }
+
+/* Test des capteurs */
+.gauge { position: relative; height: 56px; border-radius: 14px; background: var(--fc-bg); border: 1.5px solid var(--fc-border); overflow: hidden; }
+.gauge .zone { position: absolute; top: 0; bottom: 0; background: color-mix(in srgb, var(--fc-primary) 18%, transparent); }
+.gauge .mark { position: absolute; top: 0; bottom: 0; width: 3px; background: var(--fc-primary); }
+.gauge .needle { position: absolute; top: 6px; bottom: 6px; width: 10px; margin-left: -5px; border-radius: 5px; background: var(--fc-text); transition: left 0.05s linear; }
+.mono { font-family: ui-monospace, 'SFMono-Regular', Menlo, monospace; font-size: 0.9rem; }
